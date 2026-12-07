@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { BottleService } from '../bottle/bottle-service';
-import { DocumentData } from 'firebase/firestore';
+import { BottleService } from '../../bottle/service/bottle-service';
+import { IBottle } from '../../bottle/interface/i-bottle';
 
 @Component({
   imports: [],
@@ -11,7 +11,7 @@ import { DocumentData } from 'firebase/firestore';
 export class Today implements OnInit {
   bottleService = inject(BottleService);
 
-  public listBottles = signal<DocumentData[]>([]);
+  public listBottles = signal<IBottle[]>([]);
 
   async ngOnInit() {
     this.listBottles.set(await this.bottleService.readBottles());

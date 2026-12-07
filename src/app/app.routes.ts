@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { Today } from './today/today';
+import { Today } from './today/page/today';
 
 export const routes: Routes = [
   {
