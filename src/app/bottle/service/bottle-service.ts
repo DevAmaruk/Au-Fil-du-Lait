@@ -6,10 +6,10 @@ import { IBottle } from '../interface/i-bottle';
 @Service()
 export class BottleService {
   //Method to get the list of bottles from the Firestore database
-  public async readBottles() {
+  public async readBottles(selectedDate: Date) {
     const bottlesCollection = collection(firestoreDb, 'Bottles');
 
-    const afterMidnightTime = new Date();
+    const afterMidnightTime = new Date(selectedDate);
     afterMidnightTime.setHours(0, 0, 0, 0);
     const afterMidnightTimestamp = Timestamp.fromDate(afterMidnightTime);
 

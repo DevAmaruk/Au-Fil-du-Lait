@@ -11,9 +11,11 @@ import { IBottle } from '../../bottle/interface/i-bottle';
 export class Today implements OnInit {
   bottleService = inject(BottleService);
 
-  public listBottles = signal<IBottle[]>([]);
+  protected listBottles = signal<IBottle[]>([]);
+
+  public selectedDate = signal<Date>(new Date());
 
   async ngOnInit() {
-    this.listBottles.set(await this.bottleService.readBottles());
+    this.listBottles.set(await this.bottleService.readBottles(this.selectedDate()));
   }
 }
