@@ -1,0 +1,21 @@
+<p>Journal</p>
+
+<label>Date du biberon : <input type="date" [formField]="biberonForm.date" /></label>
+<label>Heure de début : <input type="time" [formField]="biberonForm.time" /></label>
+
+<label>Quantité de lait : <input type="number" [formField]="biberonForm.amountMl" /></label>
+<label>Selles : <input type="checkbox" [formField]="biberonForm.hadStoolBefore" /></label>
+<label>Vitamine D : <input type="checkbox" [formField]="biberonForm.hadVitaminDBefore" /></label>
+
+<button (click)="addBiberonToJournal()">Ajouter un biberon</button>
+
+@for (biberon of biberonsSignal(); track biberon.id) {
+  {{ biberon.startedAt.toDate() | date: 'dd.MM.yyyy HH:mm' }}
+  {{ biberon.amountMl }} ml
+  {{ biberon.hadStoolBefore }}
+  {{ biberon.hadVitaminDBefore }}
+}
+<!--
+    <button (click)="displayBiberons()">Afficher biberons</button>
+    <button (click)="addBiberonToJournal()">Ajouter un biberon</button>
+-->
